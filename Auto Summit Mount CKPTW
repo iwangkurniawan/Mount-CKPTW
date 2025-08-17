@@ -1,0 +1,110 @@
+local Rayfield = loadstring(game:HttpGet('https://raw.githubusercontent.com/shlexware/Rayfield/main/source'))()
+
+local MainWindow = Rayfield:CreateWindow({
+    Name = "Main",
+    LoadingTitle = "Loading...",
+    LoadingSubtitle = "by Falxe",
+    ConfigurationSaving = {
+       Enabled = true,
+       FolderName = nil,
+       FileName = "McDonalds Hub"
+    },
+    Discord = {
+       Enabled = false,
+       Invite = "noinvitelink",
+       RememberJoins = true
+    },
+    KeySystem = false,
+    KeySettings = {
+       Title = "McDonalds Hub",
+       Subtitle = "Key System",
+       Note = "Key: McDonalds",
+       FileName = "SiriusKey",
+       SaveKey = true,
+       GrabKeyFromSite = false,
+       Key = "McDonalds"
+    }
+})
+
+local MainTab = MainWindow:CreateTab("Main", 4483362458)
+
+-- Button
+MainTab:CreateButton({
+    Name = "print 'hello'",
+    Callback = function()
+        print("hello")
+    end,
+})
+
+-- Toggle Infinite Jump
+local InfiniteJumpEnabled = false
+MainTab:CreateToggle({
+    Name = "Infinite Jump",
+    CurrentValue = false,
+    Flag = "Toggle1",
+    Callback = function(Value)
+        InfiniteJumpEnabled = Value
+    end,
+})
+
+game:GetService("UserInputService").JumpRequest:Connect(function()
+    if InfiniteJumpEnabled then
+        local humanoid = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+        if humanoid then
+            humanoid:ChangeState("Jumping")
+        end
+    end
+end)
+
+-- Walkspeed Slider
+MainTab:CreateSlider({
+    Name = "Walkspeed",
+    Range = {16, 250},
+    Increment = 1,
+    Suffix = " WS",
+    CurrentValue = 16,
+    Flag = "SliderWalkspeed",
+    Callback = function(v)
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = v
+    end,
+})
+
+-- JumpPower Slider
+MainTab:CreateSlider({
+    Name = "JumpPower",
+    Range = {50, 500},
+    Increment = 5,
+    Suffix = " JP",
+    CurrentValue = 50,
+    Flag = "SliderJumpPower",
+    Callback = function(v)
+        game.Players.LocalPlayer.Character.Humanoid.JumpPower = v
+    end,
+})
+
+-- 📌 TELEPORT FEATURE
+local TeleportTab = MainWindow:CreateTab("Teleport", 6034509993)
+
+-- daftar lokasi teleport
+local Locations = {
+    ["Kordinat 1"] = Vector3.new(387, 309, -185),
+    ["Kordinat 2"] = Vector3.new(101, 412, 617),
+    ["Kordinat 3"] = Vector3.new(11, 600, 998),
+    ["Kordinat 4"] = Vector3.new(873, 864, 581),
+    ["Kordinat 5"] = Vector3.new(1618, 1079, 158),
+    ["Kordinat 6"] = Vector3.new(2970, 1527, 708),
+    ["Kordinat 7"] = Vector3.new(1817, 1980, 2166),
+}
+
+TeleportTab:CreateDropdown({
+    Name = "Select Location",
+    Options = {"Kordinat 1", "Kordinat 2", "Kordinat 3", "Kordinat 4", "Kordinat 5", "Kordinat 6", "Kordinat 7"},
+    CurrentOption = {"Kordinat 1"},
+    Flag = "DropdownTeleport",
+    Callback = function(Option)
+        local char = game.Players.LocalPlayer.Character
+        if char and char:FindFirstChild("HumanoidRootPart") then
+            char:FindFirstChild("HumanoidRootPart").CFrame = CFrame.new(Locations[Option])
+        end
+    end,
+})
